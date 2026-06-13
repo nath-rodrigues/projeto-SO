@@ -1,0 +1,11 @@
+ProcessID,TempoChegada,TempoExecucao,Prioridade,MemoriaNecessaria
+P1,0,6,3,16
+P2,0,4,2,32
+P3,2,8,5,128
+P4,4,2,1,8
+P5,5,5,4,64
+P6,8,3,2,16
+P7,10,7,5,256
+P8,12,1,1,4
+P9,15,4,3,32
+P10,18,2,2,16
