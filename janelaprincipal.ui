@@ -15,119 +15,178 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
-
     <item>
      <layout class="QFormLayout" name="formLayout">
       <item row="0" column="0">
        <widget class="QLabel" name="labelQuantum">
-        <property name="text"><string>Quantum (Para Round-Robin):</string></property>
+        <property name="text">
+         <string>Quantum (Para Round-Robin):</string>
+        </property>
        </widget>
       </item>
       <item row="0" column="1">
        <widget class="QSpinBox" name="spinBoxQuantum">
-        <property name="value"><number>2</number></property>
+        <property name="value">
+         <number>2</number>
+        </property>
        </widget>
       </item>
-
       <item row="1" column="0">
        <widget class="QLabel" name="labelMemoria">
-        <property name="text"><string>Memória Física Total (MB):</string></property>
+        <property name="text">
+         <string>Memória Física Total (MB):</string>
+        </property>
        </widget>
       </item>
       <item row="1" column="1">
        <widget class="QSpinBox" name="spinBoxMemoria">
-        <property name="maximum"><number>16384</number></property>
-        <property name="value"><number>256</number></property>
+        <property name="maximum">
+         <number>16384</number>
+        </property>
+        <property name="value">
+         <number>256</number>
+        </property>
        </widget>
       </item>
-
-      <!-- Caixa de texto somente leitura que mostra a memória virtual calculada
-           automaticamente (regra: memória virtual = 2x a memória física).
-           É atualizada em tempo real pelo slot on_spinBoxMemoria_valueChanged. -->
       <item row="2" column="0">
        <widget class="QLabel" name="labelMemoriaVirtual">
-        <property name="text"><string>Memória Virtual Total (MB):</string></property>
+        <property name="text">
+         <string>Memória Virtual Total (MB):</string>
+        </property>
        </widget>
       </item>
       <item row="2" column="1">
        <widget class="QLineEdit" name="lineEditMemoriaVirtual">
-        <property name="readOnly"><bool>true</bool></property>
-        <property name="toolTip"><string>Calculada automaticamente como 2x a Memória Física</string></property>
+        <property name="toolTip">
+         <string>Calculada automaticamente como 2x a Memória Física</string>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
        </widget>
       </item>
-
       <item row="3" column="0">
        <widget class="QLabel" name="labelQuadro">
-        <property name="text"><string>Tamanho do Quadro/Página (MB):</string></property>
+        <property name="text">
+         <string>Tamanho do Quadro/Página (MB):</string>
+        </property>
        </widget>
       </item>
       <item row="3" column="1">
        <widget class="QSpinBox" name="spinBoxQuadro">
-        <property name="value"><number>4</number></property>
+        <property name="value">
+         <number>4</number>
+        </property>
        </widget>
       </item>
-
       <item row="4" column="0">
        <widget class="QLabel" name="labelPolitica">
-        <property name="text"><string>Política de Substituição de Páginas:</string></property>
+        <property name="text">
+         <string>Política de Substituição de Páginas:</string>
+        </property>
        </widget>
       </item>
       <item row="4" column="1">
        <widget class="QComboBox" name="comboBoxPolitica">
-        <item><property name="text"><string>LRU</string></property></item>
-        <item><property name="text"><string>FIFO</string></property></item>
-        <item><property name="text"><string>ÓTIMO</string></property></item>
+        <item>
+         <property name="text">
+          <string>LRU</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>FIFO</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>ÓTIMO</string>
+         </property>
+        </item>
        </widget>
       </item>
-
       <item row="5" column="0">
        <widget class="QLabel" name="labelAlgoritmo">
-        <property name="text"><string>Algoritmo de Escalonamento:</string></property>
+        <property name="text">
+         <string>Algoritmo de Escalonamento:</string>
+        </property>
        </widget>
       </item>
       <item row="5" column="1">
        <widget class="QComboBox" name="comboBoxAlgoritmo">
-        <item><property name="text"><string>Round-Robin</string></property></item>
-        <item><property name="text"><string>SJF Preemptivo</string></property></item>
-        <item><property name="text"><string>Prioridade Preemptiva</string></property></item>
+        <item>
+         <property name="text">
+          <string>Round-Robin</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>SJF Preemptivo</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Prioridade Preemptiva</string>
+         </property>
+        </item>
        </widget>
       </item>
      </layout>
     </item>
-
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
        <widget class="QPushButton" name="btnSelecionarCSV">
-        <property name="text"><string>1. Selecionar Arquivo CSV...</string></property>
+        <property name="text">
+         <string>1. Selecionar Arquivo CSV...</string>
+        </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="btnIniciar">
-        <property name="text"><string>2. INICIAR SIMULAÇÃO</string></property>
         <property name="styleSheet">
          <string>font-weight: bold; background-color: #0078D7; color: white; padding: 5px;</string>
+        </property>
+        <property name="text">
+         <string>2. INICIAR SIMULAÇÃO</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnExportarTXT">
+        <property name="styleSheet">
+         <string>font-weight: bold; background-color: #107C10; color: white; padding: 5px;</string>
+        </property>
+        <property name="text">
+         <string>3. Exportar Relatório (.txt)</string>
         </property>
        </widget>
       </item>
      </layout>
     </item>
-
     <item>
      <widget class="QTextEdit" name="textEditSaida">
-      <property name="readOnly"><bool>true</bool></property>
       <property name="font">
        <font>
         <family>Consolas</family>
         <pointsize>10</pointsize>
        </font>
       </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
       <property name="html">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aguardando inicialização...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Consolas'; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Aguardando inicialização...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
     </item>
-
    </layout>
   </widget>
  </widget>
