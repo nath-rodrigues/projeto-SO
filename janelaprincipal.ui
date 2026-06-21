@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JanelaPrincipal</class>
+ <widget class="QMainWindow" name="JanelaPrincipal">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>650</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Simulador de Sistemas Operacionais</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+
+    <item>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelQuantum">
+        <property name="text"><string>Quantum (Para Round-Robin):</string></property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinBoxQuantum">
+        <property name="value"><number>2</number></property>
+       </widget>
+      </item>
+
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelMemoria">
+        <property name="text"><string>Memória Física Total (MB):</string></property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinBoxMemoria">
+        <property name="maximum"><number>16384</number></property>
+        <property name="value"><number>256</number></property>
+       </widget>
+      </item>
+
+      <!-- Caixa de texto somente leitura que mostra a memória virtual calculada
+           automaticamente (regra: memória virtual = 2x a memória física).
+           É atualizada em tempo real pelo slot on_spinBoxMemoria_valueChanged. -->
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelMemoriaVirtual">
+        <property name="text"><string>Memória Virtual Total (MB):</string></property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="lineEditMemoriaVirtual">
+        <property name="readOnly"><bool>true</bool></property>
+        <property name="toolTip"><string>Calculada automaticamente como 2x a Memória Física</string></property>
+       </widget>
+      </item>
+
+      <item row="3" column="0">
+       <widget class="QLabel" name="labelQuadro">
+        <property name="text"><string>Tamanho do Quadro/Página (MB):</string></property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="spinBoxQuadro">
+        <property name="value"><number>4</number></property>
+       </widget>
+      </item>
+
+      <item row="4" column="0">
+       <widget class="QLabel" name="labelPolitica">
+        <property name="text"><string>Política de Substituição de Páginas:</string></property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QComboBox" name="comboBoxPolitica">
+        <item><property name="text"><string>LRU</string></property></item>
+        <item><property name="text"><string>FIFO</string></property></item>
+        <item><property name="text"><string>ÓTIMO</string></property></item>
+       </widget>
+      </item>
+
+      <item row="5" column="0">
+       <widget class="QLabel" name="labelAlgoritmo">
+        <property name="text"><string>Algoritmo de Escalonamento:</string></property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QComboBox" name="comboBoxAlgoritmo">
+        <item><property name="text"><string>Round-Robin</string></property></item>
+        <item><property name="text"><string>SJF Preemptivo</string></property></item>
+        <item><property name="text"><string>Prioridade Preemptiva</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QPushButton" name="btnSelecionarCSV">
+        <property name="text"><string>1. Selecionar Arquivo CSV...</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnIniciar">
+        <property name="text"><string>2. INICIAR SIMULAÇÃO</string></property>
+        <property name="styleSheet">
+         <string>font-weight: bold; background-color: #0078D7; color: white; padding: 5px;</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <item>
+     <widget class="QTextEdit" name="textEditSaida">
+      <property name="readOnly"><bool>true</bool></property>
+      <property name="font">
+       <font>
+        <family>Consolas</family>
+        <pointsize>10</pointsize>
+       </font>
+      </property>
+      <property name="html">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aguardando inicialização...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
