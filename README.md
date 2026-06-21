@@ -128,20 +128,7 @@ O executável gerado será `Projeto-Nicolas_Nathalia` (ou `.exe` no Windows).
 
 ---
 
-## 🎓 Critérios de avaliação do trabalho
-
-| Item | Pontuação |
-|---|---|
-| Interface Gráfica | 2.0 |
-| Algoritmos de Escalonamento (RR, SJF-P, Prioridade-P) | 4.0 |
-| Simulação de Memória Virtual e Substituição de Páginas | 4.0 |
-| **Total** | **10.0** |
-
-**Linguagem:** C++ · **Biblioteca de GUI:** Qt
-**Entrega:** 21/06 · **Apresentação:** 22 e 24/06
-
----
-
 ## 👥 Autores
 
-Nicolas e Nathalia
+Nicolas Strapasson
+Nathália Rodrigues
