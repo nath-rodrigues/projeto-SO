@@ -111,7 +111,7 @@ std::string Escalonador::executar_round_robin(std::vector<Processo>& processos, 
 
             // Incrementa o tempo de espera de todos os demais processos já chegados
             for (size_t i = 0; i < processos.size(); ++i) {
-                if (i != idx && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
+                if (i != idx && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
                     processos[i].tempo_espera++;
                 }
             }
@@ -189,7 +189,7 @@ std::string Escalonador::executar_sjf_preemptivo(std::vector<Processo>& processo
 
         // Atualiza o tempo de espera dos demais processos já chegados
         for (int i = 0; i < n; ++i) {
-            if (i != idx_mais_curto && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
+            if (i != idx_mais_curto && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
                 processos[i].tempo_espera++;
             }
         }
@@ -254,7 +254,7 @@ std::string Escalonador::executar_prioridade_preemptiva(std::vector<Processo>& p
 
         // Atualiza o tempo de espera dos demais processos já chegados
         for (int i = 0; i < n; ++i) {
-            if (i != idx_maior_prioridade && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
+            if (i != idx_maior_prioridade && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
                 processos[i].tempo_espera++;
             }
         }
