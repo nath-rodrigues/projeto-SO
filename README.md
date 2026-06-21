@@ -2,8 +2,6 @@
 
 Simulador integrado de **Escalonamento de Processos** e **Gerenciamento de Memória Virtual**, desenvolvido em C++ com interface gráfica em Qt.
 
-> Projeto da disciplina de Sistemas Operacionais — Coordenação de Engenharia de Computação — Semestre 2026.1
-
 ---
 
 ## 🎯 Objetivo
