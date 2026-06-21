@@ -6,6 +6,9 @@
 
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QFile>
+#include <QTextStream>
+#include <QDateTime>
 #include <fstream>
 #include <sstream>
 
@@ -123,4 +126,42 @@ void JanelaPrincipal::on_btnIniciar_clicked()
     }
 
     ui->textEditSaida->append(QString::fromStdString(resultado));
+    m_simulacaoExecutada = true;
+}
+
+// Exporta o conteúdo do relatório exibido na caixa de texto de saída para um
+// arquivo .txt escolhido pelo usuário. Reaproveita exatamente o texto
+// mostrado em tela (cabeçalho da simulação + relatório de métricas), para
+// que o arquivo exportado seja fiel ao que foi visualizado na interface.
+void JanelaPrincipal::on_btnExportarTXT_clicked()
+{
+    if (!m_simulacaoExecutada || ui->textEditSaida->toPlainText().trimmed().isEmpty()) {
+        QMessageBox::warning(this, "Atenção", "Execute uma simulação antes de exportar o relatório.");
+        return;
+    }
+
+    QString nomeSugerido = QString("relatorio_simulacao_%1.txt")
+                                .arg(QDateTime::currentDateTime().toString("yyyyMMdd_hhmmss"));
+
+    QString caminhoArquivo = QFileDialog::getSaveFileName(
+        this, "Exportar Relatório", nomeSugerido, "Ficheiros de Texto (*.txt)");
+
+    if (caminhoArquivo.isEmpty()) {
+        return; // Usuário cancelou a exportação
+    }
+    if (!caminhoArquivo.endsWith(".txt", Qt::CaseInsensitive)) {
+        caminhoArquivo += ".txt";
+    }
+
+    QFile arquivo(caminhoArquivo);
+    if (!arquivo.open(QIODevice::WriteOnly | QIODevice::Text)) {
+        QMessageBox::critical(this, "Erro", "Não foi possível criar o ficheiro:\n" + caminhoArquivo);
+        return;
+    }
+
+    QTextStream saida(&arquivo);
+    saida << ui->textEditSaida->toPlainText();
+    arquivo.close();
+
+    QMessageBox::information(this, "Sucesso", "Relatório exportado com sucesso para:\n" + caminhoArquivo);
 }
