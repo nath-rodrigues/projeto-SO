@@ -107,14 +107,14 @@ std::string Escalonador::executar_round_robin(std::vector<Processo>& processos, 
             }
 
             linha_tempo.push_back(p.id);
-            tempo_atual++;
 
             // Incrementa o tempo de espera de todos os demais processos já chegados
             for (size_t i = 0; i < processos.size(); ++i) {
-                if (i != idx && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
+                if (i != idx && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
                     processos[i].tempo_espera++;
                 }
             }
+            tempo_atual++;
             p.tempo_restante--;
         }
 
@@ -185,14 +185,15 @@ std::string Escalonador::executar_sjf_preemptivo(std::vector<Processo>& processo
 
         linha_tempo.push_back(p.id);
         p.tempo_restante--;
-        tempo_atual++;
 
         // Atualiza o tempo de espera dos demais processos já chegados
         for (int i = 0; i < n; ++i) {
-            if (i != idx_mais_curto && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
+            if (i != idx_mais_curto && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
                 processos[i].tempo_espera++;
             }
         }
+
+        tempo_atual++;
 
         if (p.tempo_restante == 0) {
             p.tempo_conclusao = tempo_atual;
@@ -250,14 +251,14 @@ std::string Escalonador::executar_prioridade_preemptiva(std::vector<Processo>& p
 
         linha_tempo.push_back(p.id);
         p.tempo_restante--;
-        tempo_atual++;
 
         // Atualiza o tempo de espera dos demais processos já chegados
         for (int i = 0; i < n; ++i) {
-            if (i != idx_maior_prioridade && processos[i].tempo_chegada < tempo_atual && processos[i].tempo_restante > 0) {
+            if (i != idx_maior_prioridade && processos[i].tempo_chegada <= tempo_atual && processos[i].tempo_restante > 0) {
                 processos[i].tempo_espera++;
             }
         }
+        tempo_atual++;
 
         if (p.tempo_restante == 0) {
             p.tempo_conclusao = tempo_atual;
